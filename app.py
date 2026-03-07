@@ -165,7 +165,7 @@ if clasificar:
 
         st.divider()
         st.caption(
-            "Modelo: TF-IDF + TruncatedSVD (LSA) + Regresión Logística Multinomial | "
+            "Modelo: TF-IDF + TruncatedSVD + Regresión Logística | "
             "Dataset: OSDG Community Dataset 2023"
         )
 
