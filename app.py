@@ -190,7 +190,7 @@ with st.sidebar:
         "de la ONU, usando un modelo de machine learning entrenado sobre el dataset "
         "OSDG Community Dataset (versión 2023).\n\n"
         "**Pipeline del modelo:**\n"
-        "- Preprocesamiento NLP (tokenización, stopwords, stemming)\n"
+        "- Preprocesamiento de texto (tokenización, stopwords, stemming)\n"
         "- TF-IDF\n"
         "- Reducción de dimensionalidad (TruncatedSVD)\n"
         "- Regresión Logística\n\n"
