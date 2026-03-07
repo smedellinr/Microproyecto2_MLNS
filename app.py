@@ -68,7 +68,7 @@ model = load_model()
 # ── Interfaz ──────────────────────────────────────────────────────────────────
 st.title("🌍 Clasificador de Textos por ODS")
 st.markdown(
-    "Ingresa un texto y el modelo identificará cuál de los **16 Objetivos de "
+    "Ingresa un texto en español y el modelo identificará cuál de los **16 Objetivos de "
     "Desarrollo Sostenible** de la ONU está más relacionado con él."
 )
 
