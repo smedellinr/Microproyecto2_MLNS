@@ -37,23 +37,21 @@ ODS_INFO = {
     14: {"nombre": "Vida submarina",                             "emoji": "🐋",  "color": "#0A97D9"},
     15: {"nombre": "Vida de ecosistemas terrestres",             "emoji": "🌿",  "color": "#56C02B"},
     16: {"nombre": "Paz, justicia e instituciones sólidas",      "emoji": "🕊️",  "color": "#00689D"},
-    17: {"nombre": "Alianzas para lograr los objetivos",         "emoji": "🤝",  "color": "#19486A"},
 }
 
-# ── Preprocesamiento (debe ser idéntico al del notebook) ──────────────────────
-@st.cache_resource
-def load_preprocessors():
-    tokenizer  = RegexpTokenizer(r'\w+')
-    stemmer    = SnowballStemmer('spanish')
-    stop_words = set(stopwords.words('spanish'))
-    return tokenizer, stemmer, stop_words
-
-tokenizer, stemmer, stop_words = load_preprocessors()
+# ── Preprocesamiento ──────────────────────────────────────────────────────────
+# IMPORTANTE: esta función debe existir en el scope global para que joblib
+# pueda deserializar el pipeline correctamente (el TfidfVectorizer la referencia
+# internamente). Sin embargo, NO es necesario llamarla manualmente: el pipeline
+# la ejecuta de forma automática dentro de model.predict_proba().
+_tokenizer  = RegexpTokenizer(r'\w+')
+_stemmer    = SnowballStemmer('spanish')
+_stop_words = set(stopwords.words('spanish'))
 
 def text_preprocess(text: str) -> str:
-    tokens = tokenizer.tokenize(text.lower())
-    tokens = [w for w in tokens if w not in stop_words and not w.isdigit()]
-    tokens = [stemmer.stem(w) for w in tokens]
+    tokens = _tokenizer.tokenize(text.lower())
+    tokens = [w for w in tokens if w not in _stop_words and not w.isdigit()]
+    tokens = [_stemmer.stem(w) for w in tokens]
     return ' '.join(tokens)
 
 # ── Carga del modelo ──────────────────────────────────────────────────────────
@@ -70,7 +68,7 @@ model = load_model()
 # ── Interfaz ──────────────────────────────────────────────────────────────────
 st.title("🌍 Clasificador de Textos por ODS")
 st.markdown(
-    "Ingresa un texto y el modelo identificará cuál de los **17 Objetivos de "
+    "Ingresa un texto y el modelo identificará cuál de los **16 Objetivos de "
     "Desarrollo Sostenible** de la ONU está más relacionado con él."
 )
 
@@ -171,21 +169,34 @@ if clasificar:
             "Dataset: OSDG Community Dataset 2023"
         )
 
+# ── Footer ───────────────────────────────────────────────────────────────────
+st.divider()
+st.markdown(
+    """
+    <div style="text-align: center; color: gray; font-size: 0.85em; padding: 10px 0;">
+        © Todos los derechos reservados · Universidad de los Andes<br>
+        Maestría en Inteligencia Artificial<br>
+        <strong>Elaborado por:</strong> Santiago Medellín Restrepo y Carlos Andres López Ayala
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 # ── Sidebar informativo ───────────────────────────────────────────────────────
 with st.sidebar:
     st.header("ℹ️ Sobre esta app")
     st.markdown(
-        "Esta aplicación clasifica textos según los **17 ODS** de la Agenda 2030 "
+        "Esta aplicación clasifica textos según los **16 ODS** de la Agenda 2030 "
         "de la ONU, usando un modelo de machine learning entrenado sobre el dataset "
         "OSDG Community Dataset (versión 2023).\n\n"
         "**Pipeline del modelo:**\n"
         "- Preprocesamiento NLP (tokenización, stopwords, stemming)\n"
-        "- TF-IDF con bigramas\n"
-        "- Reducción de dimensionalidad (TruncatedSVD / LSA)\n"
-        "- Regresión Logística Multinomial\n\n"
-        "**Precisión general:** ~80% (F1-macro ~0.75)"
+        "- TF-IDF\n"
+        "- Reducción de dimensionalidad (TruncatedSVD)\n"
+        "- Regresión Logística\n\n"
+        "**Precisión general:** ~88%"
     )
     st.divider()
-    st.markdown("**Los 17 ODS:**")
+    st.markdown("**Los 16 ODS:**")
     for num, info in ODS_INFO.items():
         st.markdown(f"{info['emoji']} **ODS {num}:** {info['nombre']}")
