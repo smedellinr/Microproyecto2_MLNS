@@ -176,7 +176,7 @@ st.markdown(
     <div style="text-align: center; color: gray; font-size: 0.85em; padding: 10px 0;">
         © Todos los derechos reservados · Universidad de los Andes<br>
         Maestría en Inteligencia Artificial<br>
-        <strong>Elaborado por:</strong> Santiago Medellín Restrepo y Carlos Andres López Ayala
+        <strong>Elaborado por:</strong> Santiago Medellín Restrepo y Carlos Andrés López Ayala
     </div>
     """,
     unsafe_allow_html=True
